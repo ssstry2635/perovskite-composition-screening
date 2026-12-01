@@ -1,0 +1,74 @@
+\section{Coefficient Precision and Integer Encoding}
+\label{sec:precision}
+
+The direct-ensemble baseline holds the material scores fixed while we examine the solver encoding. We first test whether rounding changes the energies of legal selections and then derive an integer encoding that also applies to the chemistry surrogate in Section~\ref{sec:chem-joint}.
+\subsection{Eight-bit rounding can change feasibility preferences}
+
+The documented SPQC coefficient condition concerns signed eight-bit Ising parameters, with range $[-128,127]$~\cite{precision}. In the rounding tests, the SDK precision routine converts the compiled matrix. If its output remains fractional, we rescale by a common positive factor and round to integers; the reference spin is retained in every stored matrix.
+
+Let $\widetilde H=\alpha H+R$ be the supplied integer matrix for positive normalization $\alpha$ and residual $R$. Ignoring a state-independent offset, the energy perturbation is bounded by
+\begin{equation}
+\left|\widetilde E(s)-\alpha E(s)\right|=|s^{\mathsf T}Rs|
+\leq \|R\|_{\rm ent,1}=2\sum_{i<j}|R_{ij}|,
+\label{eq:matrix-error}
+\end{equation}
+where the last equality holds for symmetric zero-diagonal matrices. Consider a legal state $s$ and another state $t$ with $\Delta=E(t)-E(s)>0$. Applying Eq.~\eqref{eq:matrix-error} to both states gives
+\begin{equation}
+\widetilde E(t)-\widetilde E(s)
+\geq \alpha\Delta-2\|R\|_{\rm ent,1}.
+\end{equation}
+A positive right-hand side guarantees the original ordering. When a selection penalty supplies the original gap, the guarantee on $P$ from Section~\ref{sec:binary-models} applies to the unrounded model. The rounded matrix still requires separate testing because the residual sum can exceed the rescaled gap.
+
+For each rounded monolithic matrix, we evaluate the zero-selection state and enumerate the energies of all legal material states using Eq.~\eqref{eq:sdk_sign}. Zero selection is illegal, yet it has lower energy than every legal selection in three cases. The margins are 44 and 148 integer energy units in the two Problem 2 pools and 36 units in the Problem 3 full pool. An exact solver for the rounded QUBO would therefore return an illegal ground state in these three cases.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_precision_feasibility.pdf}
+\caption{Rounding diagnosis: negative differences certify an illegal preference.}
+\label{fig:precision}
+\end{figure}
+
+The blind pool in Problem 3 fails differently. Its best legal state has energy 92 units below zero selection, but other illegal states must still be checked before any conclusion about global legality. Even within the legal set, minimizing the rounded energy raises the original surrogate score by $5.069742$ relative to its minimum. Rounding thus changes the preferred material regardless of solver runtime. Direct spin-vector checks put the maximum discrepancy in the energy evaluation on the order of $10^{-11}$. The four compiled matrices, target tables, permitted masks and reference spins are retained as numerical experiment records in \path{results/optimization}. The script \path{code/precision_checks.py} loads these records, reconstructs the energies and regenerates the CSV and JSON diagnostics.
+
+\subsection{Joint ordinal encoding for two domains}
+
+The branch search in Section~\ref{sec:chem-joint} leaves finite candidate dictionaries for the Q2 and Q3 selections. Within each domain, arbitrary disjoint candidate groups can be compared on a common cost scale:
+\begin{equation}
+\mathcal S=\mathop{\dot\bigcup}_{r}\mathcal S_r,\qquad
+\min_{x\in\mathcal S}C(x)=\min_{r:\mathcal S_r\ne\varnothing}\min_{x\in\mathcal S_r}C(x).
+\label{eq:cover}
+\end{equation}
+The dictionaries use the complete selected compositions, including the anionic group. All retained scores are exact evaluations of the same frozen surrogate, so their ranks are comparable in the two decision variables without introducing a new fitted approximation.
+
+\subsection{An exact integer encoding of local preference}
+
+The ordinal encoding preserves the order of candidate costs directly rather than quantizing cost and constraint coefficients with a common step. For an indexed dictionary $r$ of $m_r\leq64$ candidates, let $C_{r\ell}$ be the original cost of its $\ell$th material and define the dense integer rank
+\begin{equation}
+d_{r\ell}=\left|\{c\in\{C_{rj}\}_{j=1}^{m_r}:c<C_{r\ell}\}\right|,
+\qquad 0\leq d_{r\ell}\leq m_r-1.
+\end{equation}
+The braces denote a set of distinct costs, and equal original costs receive equal rank. We introduce one bit per permitted complete composition and write
+\begin{equation}
+Q_r(b)=\sum_{\ell=1}^{m_r}d_{r\ell}b_\ell+\left(\sum_{\ell=1}^{m_r}b_\ell-1\right)^2.
+\label{eq:ordinal}
+\end{equation}
+For a one-hot assignment, the energy is exactly its rank. Empty and multi-selection assignments have penalty at least one, and the linear term is nonnegative. Since a rank-zero singleton exists, each ground state is a feasible local minimum, with energy exactly zero. The nearest nonminimizer is separated by at least one energy unit. Pool membership is enforced through the bit dictionary because every bit represents a legal composition.
+
+Let $s_0$ be the reference spin, with $b_\ell=(1+s_\ell s_0)/2$. In the symmetric matrix convention of Eq.~\eqref{eq:sdk_sign}, define $J=4H_{\rm SDK}$. Expanding Eq.~\eqref{eq:ordinal} gives
+\begin{equation}
+J_{\ell j}=-1\quad (\ell\ne j,\ \ell,j>0),\qquad
+J_{0\ell}=J_{\ell0}=-(d_{r\ell}+m_r-2),\qquad J_{ii}=0.
+\label{eq:ordinal_ising}
+\end{equation}
+The field coefficient follows from $b_\ell^2=b_\ell$ after substituting the reference-spin variables. With $m=m_r$ and $d_\ell=d_{r\ell}$,
+\begin{equation}
+\begin{aligned}
+4Q_r&=4+4\sum_\ell(d_\ell-1)b_\ell+8\sum_{\ell<j}b_\ell b_j\\
+&=\kappa+2\sum_{\ell<j}s_\ell s_j+2\sum_\ell(d_\ell+m-2)s_0s_\ell,\\[-2pt]
+\kappa&=4+2\sum_\ell(d_\ell-1)+2\binom{m}{2}.
+\end{aligned}
+\label{eq:ordinal-expansion}
+\end{equation}
+The matrix counts each off-diagonal entry twice. Since $d_\ell\leq m-1$, the largest field magnitude is bounded by $2m-3$ for $m\geq2$. Including the unit pair couplings and the singleton case gives $\max_{ij}|J_{ij}|\leq\max(1,2m-3)\leq125$ at the tested ceiling of 64 choices. The scaled energy gap is at least four. The implementation compares compiled and analytic matrices coefficient by coefficient and evaluates the energies of every legal pair drawn from the two candidate dictionaries.
+
+The joint solver forms one rank-selected candidate in each of the two dictionaries, with a single reference spin shared across both decisions. Saved bit positions and composition IDs make the returned spins directly decodable. After solving, we recover both triples and compare them with exhaustive enumeration on their original model scores. Equation~\eqref{eq:cover} therefore connects the local ordering inside each dictionary with the independent verification of the two global minima.

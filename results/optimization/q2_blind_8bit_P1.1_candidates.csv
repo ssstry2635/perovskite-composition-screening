@@ -1,0 +1,11 @@
+id,formula,A,B,X,known_label_available,predicted_V,original_normalized_energy,source,repeat
+1258,CsNbO2N,Cs,Nb,NO2,False,5.593335047239806,0.07732836179400504,actual_Kaiwu_returned_candidate,0
+3257,WTaO2N,W,Ta,NO2,False,18.097732687474277,0.25790523333908766,actual_Kaiwu_returned_candidate,0
+265,YVO2N,Y,V,NO2,False,9.38524364306202,0.132087576201525,actual_Kaiwu_returned_candidate,0
+14343,AgVO2N,Ag,V,NO2,False,16.24866698944758,0.23120274765064286,actual_Kaiwu_returned_candidate,0
+15832,BaBiO2N,Ba,Bi,NO2,False,13.30283762162722,0.18866182191784153,actual_Kaiwu_returned_candidate,1
+2199,CrMgO2N,Cr,Mg,NO2,False,17.644430721608472,0.2513590682844913,actual_Kaiwu_returned_candidate,1
+5924,BaIrO2N,Ba,Ir,NO2,False,14.305168653194269,0.20313655369944694,actual_Kaiwu_returned_candidate,1
+5915,CaFeO2N,Ca,Fe,NO2,False,11.990972309819206,0.16971708417753062,actual_Kaiwu_returned_candidate,2
+14225,HfPtO2N,Hf,Pt,NO2,False,28.3502840292652,0.4059630366753253,actual_Kaiwu_returned_candidate,2
+13807,YYO2N,Y,Y,NO2,False,14.713551023087671,0.20903403176046442,actual_Kaiwu_returned_candidate,2

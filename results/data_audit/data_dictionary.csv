@@ -1,0 +1,23 @@
+field,dtype,present_in_blind_test,role
+id,int64,True,identifier
+formula,object,True,identifier
+A,object,True,model input
+B,object,True,model input
+X,object,True,model input
+a_eq_b,int64,True,model input
+a_lat,float64,False,training target or property
+volume,float64,False,training target or property
+e_form,float64,False,training target or property
+gap,float64,False,training target or property
+gap_is_direct,int64,False,training target or property
+vbm,float64,False,training target or property
+cbm,float64,False,training target or property
+mu_b,float64,False,training target or property
+fermi_level,float64,False,training target or property
+fermi_width,float64,False,training target or property
+v_form,float64,False,training target or property
+v_gap_low,float64,False,training target or property
+v_gap_high,float64,False,training target or property
+v_vbm,float64,False,training target or property
+v_cbm,float64,False,training target or property
+V,float64,False,training target or property

@@ -1,0 +1,17 @@
+# Normalize authored source files consistently across clones.
+* text=auto eol=lf
+
+# Preserve exact bytes for source datasets and archived calculation records.
+data/** -text -whitespace
+results/** -text -whitespace
+
+# Generated and binary artifacts.
+*.pdf binary
+*.png binary
+*.npz binary
+*.zip binary
+*.csv -text
+*.svg binary
+
+# Preserve the third-party LaTeX template without a whitespace rewrite.
+paper/apmcmthesis.cls -text -whitespace

@@ -1,0 +1,13 @@
+\begingroup
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lS[table-format=4.0]S[table-format=2.0]S[table-format=2.1]S[table-format=2.0]S[table-format=2.0]S[table-format=1.0]@{}}
+\toprule
+ & \multicolumn{3}{c}{\bfseries Search work} & \multicolumn{3}{c}{\bfseries Joint Ising solve} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+\bfseries Pool & \multicolumn{1}{c}{\bfseries Size} & \multicolumn{1}{c}{\bfseries Scored} & \multicolumn{1}{c}{\bfseries Paths saved (\%)} & \multicolumn{1}{c}{\bfseries Spins} & \multicolumn{1}{c}{\bfseries Max. $|J|$} & \multicolumn{1}{c}{\bfseries Calls} \\
+\midrule
+Full & 8112 & 16 & 74.8 & 25 & 29 & 1 \\
+Blind & 1587 & 17 & 62.6 & 26 & 31 & 1 \\
+\bottomrule
+\end{tabular*}
+\endgroup

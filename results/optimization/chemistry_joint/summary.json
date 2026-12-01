@@ -1,0 +1,142 @@
+{
+  "pools": [
+    {
+      "pool": "full",
+      "results": [
+        {
+          "seed": 20261128,
+          "Q2_id": 15668,
+          "Q2_formula": "LaSiO2N",
+          "Q2_V": 0.13256286033420764,
+          "Q3_id": 12077,
+          "Q3_formula": "SrInO2F",
+          "Q3_V": 0.06883783782676256,
+          "solver_seconds": 0.12602670000001126,
+          "feasible_raw_states": 22,
+          "SDK_calls": 1
+        },
+        {
+          "seed": 20261129,
+          "Q2_id": 15668,
+          "Q2_formula": "LaSiO2N",
+          "Q2_V": 0.13256286033420764,
+          "Q3_id": 12077,
+          "Q3_formula": "SrInO2F",
+          "Q3_V": 0.06883783782676256,
+          "solver_seconds": 0.11898309999992307,
+          "feasible_raw_states": 24,
+          "SDK_calls": 1
+        },
+        {
+          "seed": 20261130,
+          "Q2_id": 15668,
+          "Q2_formula": "LaSiO2N",
+          "Q2_V": 0.13256286033420764,
+          "Q3_id": 12077,
+          "Q3_formula": "SrInO2F",
+          "Q3_V": 0.06883783782676256,
+          "solver_seconds": 0.0972922999999355,
+          "feasible_raw_states": 21,
+          "SDK_calls": 1
+        }
+      ],
+      "total_paths": 2859500,
+      "full_paths": 11356800,
+      "candidates": 8112,
+      "exact_scores": 16,
+      "spins": 25,
+      "max_coefficient": 29,
+      "screen_seconds": 1.5951482999998916,
+      "Q2_dictionary": 8,
+      "Q3_dictionary": 16,
+      "independent_minima": [
+        0.1325628603342076,
+        0.06883783782676256
+      ],
+      "independent_checks_passed": true
+    },
+    {
+      "pool": "blind",
+      "results": [
+        {
+          "seed": 20261128,
+          "Q2_id": 13153,
+          "Q2_formula": "LaTiO2N",
+          "Q2_V": 0.7334107525114315,
+          "Q3_id": 13153,
+          "Q3_formula": "LaTiO2N",
+          "Q3_V": 0.7334107525114315,
+          "solver_seconds": 0.10595620000003692,
+          "feasible_raw_states": 21,
+          "SDK_calls": 1
+        },
+        {
+          "seed": 20261129,
+          "Q2_id": 13153,
+          "Q2_formula": "LaTiO2N",
+          "Q2_V": 0.7334107525114315,
+          "Q3_id": 13153,
+          "Q3_formula": "LaTiO2N",
+          "Q3_V": 0.7334107525114315,
+          "solver_seconds": 0.10778720000007525,
+          "feasible_raw_states": 16,
+          "SDK_calls": 1
+        },
+        {
+          "seed": 20261130,
+          "Q2_id": 13153,
+          "Q2_formula": "LaTiO2N",
+          "Q2_V": 0.7334107525114315,
+          "Q3_id": 13153,
+          "Q3_formula": "LaTiO2N",
+          "Q3_V": 0.7334107525114315,
+          "solver_seconds": 0.09639819999983956,
+          "feasible_raw_states": 29,
+          "SDK_calls": 1
+        }
+      ],
+      "total_paths": 831840,
+      "full_paths": 2221800,
+      "candidates": 1587,
+      "exact_scores": 17,
+      "spins": 26,
+      "max_coefficient": 31,
+      "screen_seconds": 0.9495449999999437,
+      "Q2_dictionary": 8,
+      "Q3_dictionary": 17,
+      "independent_minima": [
+        0.7334107525114315,
+        0.7334107525114315
+      ],
+      "independent_checks_passed": true
+    }
+  ],
+  "trial_count": 6,
+  "individual_minima_verified": 12,
+  "validation_pair_bootstrap": {
+    "rmse_reduction": [
+      0.127678170311425,
+      0.19530526518909852,
+      0.26628309468250455
+    ],
+    "ndcg_gain": [
+      0.13204021479421837,
+      0.19684801330367308,
+      0.27588267425887114
+    ],
+    "hits_gain": [
+      2.0,
+      6.0,
+      12.0
+    ]
+  },
+  "weight": 0.65,
+  "prediction_sha256": "1fe16f3d5e43b560e184d4ef3a80eff63b18029829d7fd8eb77d69c4e09f7773",
+  "training_files": {
+    "prediction": "02_castelli_train.csv",
+    "optimization": [
+      "02_castelli_train.csv",
+      "03_castelli_val.csv"
+    ]
+  }
+}

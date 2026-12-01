@@ -1,0 +1,65 @@
+\documentclass{apmcmthesis}
+\usepackage{url,hyperref,float,siunitx,colortbl,fvextra}
+\usepackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+\XeTeXgenerateactualtext=1
+\definecolor{EvidenceTint}{HTML}{EEF5F8}
+\sisetup{group-separator={,},group-minimum-digits=4,group-digits=integer}
+\hypersetup{hidelinks,pdftitle={Certified Surrogate Screening and Exact Eight-Bit QUBO for Rare Perovskite Search}}
+\tihao{D}
+\baominghao{apmcm26309065}
+\makeatletter
+\newcommand{\paperteamheader}{Team\#\tzmcm@tokens@baominghao}
+\makeatother
+\newcommand{\paperheaderfields}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\paperteamheader}%
+  \fancyhead[R]{\small Page \thepage\ of \pageref*{LastPage}}%
+}
+\fancypagestyle{frontmatterstyle}{\paperheaderfields}
+\fancypagestyle{mainmatterstyle}{\paperheaderfields}
+\fancypagestyle{plain}{\paperheaderfields}
+\year=2026 \month=11 \day=29
+\AtBeginDocument{\let\setminus\smallsetminus\fontsize{11pt}{13.2pt}\selectfont}
+\input{assets/macros}
+\input{assets/chem_macros}
+\setcounter{tocdepth}{1}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\pagestyle{frontmatterstyle}
+\begin{abstract}
+\begin{center}
+\large\bfseries Certified Surrogate Screening and Exact Eight-Bit QUBO for Rare Perovskite Search
+\end{center}
+We study the supplied grid of 18,928 compositions using a chemistry-augmented composition surrogate, certified partial scoring and exact signed eight-bit QUBO.
+
+For Problem 1, the direct ensemble is augmented with nominal charge mismatch, ionic-state compatibility and electronic descriptors derived from composition and fixed elemental constants. Grouped cross-fitting determines the blend, whose selected weights are tested on the validation set. The resulting validation RMSE is \ChemRMSE{}, with mean NDCG@50/@100 equal to \ChemNDCG{}, compared with \ValRMSE{} and \SelectionScore{} for the unaugmented direct ensemble. Among the 27 validation compositions with $V<1$, the first 50 predictions cover \ChemHits{}. Fitting on the training set yields 3,703 predictions for the blind test set.
+
+Problems 2 and 3 use the same method refitted on the public labeled data. Lower bounds on tree prefixes eliminate candidates without discarding minimizers. The shared $\mathrm{NO_2}$ branch also allows one joint ordinal QUBO to solve both questions in a single Kaiwu call per pool type. Independent full scoring and raw-spin decoding verify all twelve answers across six seed runs. The full-pool solutions are $\mathrm{LaSiO_2N}$ and $\mathrm{SrInO_2F}$, and both blind-pool solutions are $\mathrm{LaTiO_2N}$.
+
+Relative to full scoring with the same surrogate, the staged search saves 74.8\% and 62.6\% of candidate--tree traversals.
+\keywords{perovskites\quad certified screening\quad QUBO\quad Kaiwu}
+\end{abstract}
+\newpage
+\tableofcontents
+\newpage
+\pagestyle{mainmatterstyle}
+\fontsize{11pt}{13.2pt}\selectfont
+\input{sections/1_introduction}
+\input{sections/2_data_assumptions}
+\input{sections/3_surrogate}
+\input{sections/3c_chemistry_surrogate}
+\input{sections/4_qubo}
+\input{sections/5_precision}
+\input{sections/6d_chemistry_solve}
+\input{sections/7_evaluation}
+\input{references}
+\label{main_end}
+\clearpage
+\appendix
+\titleformat{\section}
+  {\centering\normalfont\Large\bfseries}{\thesection.}{.5em}{}
+\input{sections/A_reproducibility}
+\end{document}

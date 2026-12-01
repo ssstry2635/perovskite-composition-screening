@@ -1,0 +1,101 @@
+{
+  "validation": {
+    "rmse": 4.630593166039914,
+    "mae": 2.535416973779848,
+    "r2": 0.8222818805514602,
+    "log_rmse": 0.22661635806315236,
+    "spearman": 0.9366637644720467,
+    "ndcg20": 0.7687798106324579,
+    "top20_mean_true_V": 4.41777705,
+    "top20_hits_V_lt_1": 14,
+    "top20_hits_V_lt_2": 15,
+    "ndcg50": 0.7329384832344127,
+    "top50_mean_true_V": 7.250638100000001,
+    "top50_hits_V_lt_1": 21,
+    "top50_hits_V_lt_2": 27,
+    "ndcg100": 0.8129109141650278,
+    "top100_mean_true_V": 8.290302739999998,
+    "top100_hits_V_lt_1": 25,
+    "top100_hits_V_lt_2": 36,
+    "AP_V_lt_1": 0.6343158800046584,
+    "AP_V_lt_2": 0.6257568830012757,
+    "selection_score": 0.7729246986997202
+  },
+  "solutions": [
+    {
+      "pool": "full",
+      "problem": 2,
+      "id": 15668,
+      "formula": "LaSiO2N",
+      "score": 0.13256286033420764,
+      "observed": 0.0324,
+      "public_physics": {
+        "e_form": 0.3,
+        "gap": 3.0,
+        "vbm": 7.187607,
+        "cbm": 4.177607
+      }
+    },
+    {
+      "pool": "full",
+      "problem": 3,
+      "id": 12077,
+      "formula": "SrInO2F",
+      "score": 0.06883783782676256,
+      "observed": 0.0004,
+      "public_physics": {
+        "e_form": 0.22,
+        "gap": 2.7,
+        "vbm": 6.510437,
+        "cbm": 3.810437
+      }
+    },
+    {
+      "pool": "blind",
+      "problem": 2,
+      "id": 13153,
+      "formula": "LaTiO2N",
+      "score": 0.7334107525114315,
+      "observed": null,
+      "public_physics": null
+    },
+    {
+      "pool": "blind",
+      "problem": 3,
+      "id": 13153,
+      "formula": "LaTiO2N",
+      "score": 0.7334107525114315,
+      "observed": null,
+      "public_physics": null
+    }
+  ],
+  "search": [
+    {
+      "pool": "full",
+      "scored": 16,
+      "count": 8112,
+      "saved": 0.7482125246548323,
+      "spins": 25,
+      "max_coefficient": 29,
+      "calls": 1,
+      "paths_measured": 2859500,
+      "paths_full": 11356800,
+      "screen_seconds": 1.5951482999998916,
+      "median_sdk_seconds": 0.11898309999992307
+    },
+    {
+      "pool": "blind",
+      "scored": 17,
+      "count": 1587,
+      "saved": 0.6256008641641913,
+      "spins": 26,
+      "max_coefficient": 31,
+      "calls": 1,
+      "paths_measured": 831840,
+      "paths_full": 2221800,
+      "screen_seconds": 0.9495449999999437,
+      "median_sdk_seconds": 0.10595620000003692
+    }
+  ],
+  "prediction_rows": 3703
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "problem": 2,
+    "pool": "full",
+    "illegal_zero_state_energy": -13414.0,
+    "minimum_legal_quantized_energy": -13370.0,
+    "illegal_zero_beats_all_legal_states": true,
+    "quantized_legal_minimizer_count": 1,
+    "best_original_cost_in_quantized_legal_minimizers": 21.145481498057126,
+    "original_table_minimum": 0.238581825154275,
+    "max_independent_energy_check_error": 2.7643443090141773e-12,
+    "quantized_legal_optimum_original_cost_gap": 20.906899672902853
+  },
+  {
+    "problem": 2,
+    "pool": "blind",
+    "illegal_zero_state_energy": -14556.0,
+    "minimum_legal_quantized_energy": -14408.0,
+    "illegal_zero_beats_all_legal_states": true,
+    "quantized_legal_minimizer_count": 1,
+    "best_original_cost_in_quantized_legal_minimizers": 2.6736035593622978,
+    "original_table_minimum": 2.447492971170362,
+    "max_independent_energy_check_error": 3.4017233474514796e-13,
+    "quantized_legal_optimum_original_cost_gap": 0.22611058819193586
+  },
+  {
+    "problem": 3,
+    "pool": "full",
+    "illegal_zero_state_energy": -29860.0,
+    "minimum_legal_quantized_energy": -29824.0,
+    "illegal_zero_beats_all_legal_states": true,
+    "quantized_legal_minimizer_count": 3,
+    "best_original_cost_in_quantized_legal_minimizers": 3.275362842772643,
+    "original_table_minimum": 0.1284649736039871,
+    "max_independent_energy_check_error": 1.0960010676797083e-11,
+    "quantized_legal_optimum_original_cost_gap": 3.146897869168656
+  },
+  {
+    "problem": 3,
+    "pool": "blind",
+    "illegal_zero_state_energy": -33226.0,
+    "minimum_legal_quantized_energy": -33318.0,
+    "illegal_zero_beats_all_legal_states": false,
+    "quantized_legal_minimizer_count": 1,
+    "best_original_cost_in_quantized_legal_minimizers": 7.50171509255458,
+    "original_table_minimum": 2.431973376032274,
+    "max_independent_energy_check_error": 4.864997293907436e-12,
+    "quantized_legal_optimum_original_cost_gap": 5.069741716522306
+  }
+]

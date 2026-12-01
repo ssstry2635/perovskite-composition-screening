@@ -1,0 +1,50 @@
+\section{Certified Joint Solution with the Chemistry-Augmented Surrogate}
+\label{sec:chem-joint}
+
+We fix the surrogate refitted on the public labeled data. Under either official pool definition, the fixed-$\mathrm{NO_2}$ choices satisfy $\mathcal S_2\subset\mathcal S_3$, and $\mathcal D=\mathcal S_3\setminus\mathcal S_2$ contains the $\mathrm O_3$ and $\mathrm{FO_2}$ choices. The complete search therefore needs to score each composition in at most one of the two disjoint domains. The Q2 and Q3 minima obey
+\begin{equation}
+S_2^*=\min_{x\in\mathcal S_2}S_{\rm new}(x),\qquad S_3^*=\min\{S_2^*,\min_{x\in\mathcal D}S_{\rm new}(x)\}.
+\label{eq:chem_nest}
+\end{equation}
+
+\subsection{Lower bounds on the four ensemble components}
+
+Each ensemble averages a 350-tree forest and a 350-tree histogram booster, with raw component scores clipped to $[0,10]$. For either forest $r$, let $t^r_j(x)$ be a tree prediction and $m^r_j$ the minimum of its leaves. A prefix of length $d$ gives the lower bound
+\begin{equation}
+\ell^r_d(x)=\psi\left(M^{-1}\left[\sum_{j\le d}t^r_j(x)+\sum_{j>d}m^r_j\right]\right),\quad
+\psi(z)=\min(10,\max(0,z)),\quad M=350.
+\end{equation}
+Replacing $m^r_j$ by $t^r_j(x)$ can only increase the bound. Clipped boosting scores are either evaluated exactly or bounded below by zero. With $v_r$ the resulting lower bound on booster $r$, nonnegative weights ensure
+\begin{equation}
+L(x)=\tfrac12\big[(1-w)(\ell_{d_0}^0(x)+v_0(x))+w(\ell_{d_1}^1(x)+v_1(x))\big]\le S_{\rm new}(x).
+\label{eq:chem_bound}
+\end{equation}
+This is an application of early evaluation of additive tree ensembles~\cite{earlyexit}. Within each branch, candidates are ranked by the chemistry booster and the first eight are scored completely. Let $U$ be the second-lowest of those exact scores. At least two candidates in the branch have scores at most $U$, so a candidate with $L>U+10^{-10}$ cannot minimize that branch. For the remaining rows, we evaluate the original booster and the forest prefixes at depths 32, 96, 192 and 350. The completely scored sets $E_2$ and $E_D$ therefore contain each branch minimum. A subsequent full scan verifies the bounds and minima.
+
+\subsection{One joint signed eight-bit solve}
+
+We retain the lowest 32 exact entries per branch, or all entries if fewer are available. For Q2, we encode the first dictionary; for Q3, its union with the second. This cap preserves each domain's minimum. The blocks use their own dense ranks and single-selection penalties from Eq.~\eqref{eq:ordinal}:
+\begin{equation}
+Q_{\rm joint}(u,v)=Q^{\rm ord}_2(u)+Q^{\rm ord}_3(v),\qquad
+J_{\rm joint}=\begin{pmatrix}J_2&0&f_2\\0&J_3&f_3\\f_2^\top&f_3^\top&0\end{pmatrix}.
+\label{eq:active_joint}
+\end{equation}
+The reference field vectors $f_2,f_3$ implement Eq.~\eqref{eq:ordinal_ising}. Both ordinal terms are nonnegative and attain zero on a feasible minimizing singleton, so any joint ground state must minimize each block simultaneously. The shared reference does not create a cross-block interaction. With at most 64 choices in either block, the standalone magnitude bound of 125 also applies to the joint matrix.
+
+\begin{table}[htbp]
+\centering
+\caption{Official-pool answers from the chemistry surrogate. A dash denotes an unavailable physical label.}
+\label{tab:chem_solutions}
+\small\input{assets/styled/chem_solutions_table}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Joint search cost relative to completely evaluating the same form of surrogate.}
+\label{tab:chem_work}
+\small\input{assets/styled/chem_work_table}
+\end{table}
+
+For both pool types, three seeds produce actual spin rows containing the two optima together. An independent audit compares every saved lower bound with the complete model, reconstructs integer fields from the model ranks, and decodes the raw spins against the official candidate IDs. For either question, the score of the returned candidate equals the independent exhaustive minimum. Because the blind Q3 minimum is already in $\mathcal S_2$, allowing two extra anions does not improve its frozen score.
+
+For a composition at which $d_h$ trees from component $h$ are traversed, the cost count is $\sum_x\sum_{h=1}^4d_h(x)$, compared with $1400\lvert\mathcal S_3\rvert$ for full scoring of the same unique candidates. Partial evaluations of discarded candidates are included in this count. The traversal count directly quantifies the screening savings, while the shared reference spin allows one joint solve to return both problem optima.

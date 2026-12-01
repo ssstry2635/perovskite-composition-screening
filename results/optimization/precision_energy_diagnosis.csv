@@ -1,0 +1,5 @@
+problem,pool,illegal_zero_state_energy,minimum_legal_quantized_energy,illegal_zero_beats_all_legal_states,quantized_legal_minimizer_count,best_original_cost_in_quantized_legal_minimizers,original_table_minimum,max_independent_energy_check_error,quantized_legal_optimum_original_cost_gap
+2,full,-13414.0,-13370.0,True,1,21.145481498057126,0.238581825154275,2.7643443090141773e-12,20.906899672902853
+2,blind,-14556.0,-14408.0,True,1,2.6736035593622978,2.447492971170362,3.4017233474514796e-13,0.22611058819193586
+3,full,-29860.0,-29824.0,True,3,3.275362842772643,0.1284649736039871,1.0960010676797083e-11,3.146897869168656
+3,blind,-33226.0,-33318.0,False,1,7.50171509255458,2.431973376032274,4.864997293907436e-12,5.069741716522306

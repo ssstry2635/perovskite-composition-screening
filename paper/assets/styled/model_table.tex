@@ -1,0 +1,19 @@
+\begingroup
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lS[table-format=1.4]S[table-format=1.4]S[table-format=1.4]S[table-format=2.0]@{}}
+\toprule
+ & \multicolumn{2}{c}{\bfseries Regression} & \multicolumn{2}{c}{\bfseries Near-target ranking} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+\bfseries Model & \multicolumn{1}{c}{\bfseries RMSE} & \multicolumn{1}{c}{\bfseries $R^2$} & \multicolumn{1}{c}{\bfseries Mean NDCG} & \multicolumn{1}{c}{\bfseries Hits@50} \\
+\midrule
+\rowcolor{EvidenceTint}
+Ensemble & 4.8238 & 0.8071 & 0.5789 & 15 \\
+Property HGB & 4.6789 & 0.8186 & 0.5452 & 16 \\
+HGB & 4.9131 & 0.7999 & 0.5360 & 15 \\
+Weighted HGB & 5.0019 & 0.7926 & 0.5331 & 13 \\
+ExtraTrees & 5.1911 & 0.7767 & 0.5220 & 14 \\
+Smoothed ExtraTrees & 5.2450 & 0.7720 & 0.4909 & 11 \\
+Ridge & 6.4471 & 0.6555 & 0.2941 & 8 \\
+\bottomrule
+\end{tabular*}
+\endgroup

@@ -1,0 +1,30 @@
+{
+  "fig_roadmap": {
+    "source": "paper/main.tex",
+    "purpose": "Certified search flow"
+  },
+  "fig_target_distribution": {
+    "source": "02_castelli_train.csv and 03_castelli_val.csv",
+    "purpose": "Violation and data-split distributions"
+  },
+  "fig_surrogate_comparison": {
+    "source": "results/problem1/model_comparison.csv",
+    "purpose": "Regression and ranking metrics"
+  },
+  "fig_validation_predictions": {
+    "source": "results/problem1/validation_predictions.csv",
+    "purpose": "Validation predictions by anion family"
+  },
+  "fig_budget_retrieval": {
+    "source": "results/problem1/validation_predictions.csv",
+    "purpose": "Near-target retrieval at different screening budgets"
+  },
+  "fig_chemistry_validation": {
+    "source": "results/problem1/chemistry/validation.csv and grouped_metrics.csv",
+    "purpose": "Blended surrogate validation and grouped weight comparison"
+  },
+  "fig_precision_feasibility": {
+    "source": "results/optimization/precision_energy_diagnosis.csv",
+    "purpose": "Empty-state and legal-state energies after rounding"
+  }
+}

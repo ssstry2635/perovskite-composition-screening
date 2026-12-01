@@ -1,0 +1,110 @@
+\section{Problem 1: Composition-Based Surrogate Modeling}
+\subsection{Features and candidate estimators}
+
+All features must be computable for an unmeasured composition. Each cation is described by atomic number, atomic mass, covalent radius, periodic group and period, using atomic data from a fixed ASE distribution~\cite{ase}. The covalent radii are generic elemental descriptors rather than measured ionic radii of a proposed crystal. Pairwise sums and signed differences of the five descriptors, the A/B radius ratio, an equal-element indicator and the four anionic fractions give 26 numerical descriptors. The anionic fractions encode O, N, F and S counts divided by three, consistently with the supplied X taxonomy.
+
+Ridge and extremely randomized tree estimators additionally use separate one-hot encodings of A, B and X, giving 137 inputs. Histogram gradient boosting instead receives the three categorical indices together with the 26 numerical descriptors, and its first three inputs are explicitly declared categorical. Element-category indices are thus not assigned a physical order.
+
+The candidate models comprise an additive ridge baseline, two extremely randomized tree regressors, two histogram gradient boosting regressors, a property-prediction surrogate and an ensemble. Extremely randomized trees randomize candidate splits~\cite{geurts}, whereas gradient boosting builds an additive predictor through successive fitting~\cite{friedman}. Both are implemented in scikit-learn~\cite{sklearn}. We deliberately keep the candidate set small and retain the same official partition for every comparison.
+
+The ridge baseline standardizes its inputs and uses regularization 30. ExtraTrees uses 350 trees, a feature fraction of 0.9 and leaf sizes one or three. For the unweighted boosting alternative, we use 350 iterations, learning rate 0.06, at most 15 leaves and regularization 2. The weighted alternative retains the same iteration and learning-rate limits but allows 31 leaves. Internal random row-level validation splits are disabled in all boosting fits. Since both the weights and the leaf limit change, the comparison estimates the effect of the two configurations as a whole.
+
+\subsection{Regression targets and low-violation emphasis}
+
+For direct regression, the transformed target is $y_n=\log(1+V_n)$. The loss has the form
+\begin{equation}
+\mathcal L(f)=\sum_{n\in\mathcal T}w_n\bigl[f(\phi_n)-\log(1+V_n)\bigr]^2,
+\label{eq:loss}
+\end{equation}
+where $\phi_n$ contains only the declared composition features. Uniform weighting uses $w_n=1$; the low-violation alternative uses
+\begin{equation}
+w_n=1+4\exp(-V_n/5).
+\end{equation}
+Predictions are mapped back by $\max\{0,\exp(f(\phi))-1\}$. Because the weights use training labels, they require no knowledge of a blind candidate's violation. The log transformation limits domination by the long upper tail, while the weights emphasize the relatively few training compositions near the target region.
+
+The property surrogate fits separate weighted boosting models for $e$, $\log(1+g)$, VBM and CBM. Its predicted nonnegative gap and predicted band edges are substituted into Eq.~\eqref{eq:violation}, with actual physical values used only as training targets. This gives a useful alternative to direct violation regression, although averaging physical predictions before applying nonlinear penalties need not equal the expected violation.
+
+The ensemble combines the ExtraTrees and weighted boosting predictions in log space:
+\begin{equation}
+\widehat V_{\rm ens}=\sqrt{(1+\widehat V_{\rm ET})(1+\widehat V_{\rm HGB})}-1.
+\label{eq:ensemble}
+\end{equation}
+The result is nonnegative and balances two different partitioning strategies without fitting an additional stacking layer on validation labels.
+
+\subsection{Selection and validation protocol}
+
+Only the official training set is used for fitting, while the validation set supports model selection, diagnostics and retrospective ranking evaluation on public data. For a ranking $\pi$, we define relevance $r_n=\exp(-V_n/2)$ and
+\begin{equation}
+\operatorname{DCG}@k=\sum_{\ell=1}^{k}\frac{r_{\pi(\ell)}}{\log_2(\ell+1)},\qquad
+\operatorname{NDCG}@k=\frac{\operatorname{DCG}@k}{\operatorname{IDCG}@k}.
+\end{equation}
+The normalization uses the optimal ordering of the same relevance values~\cite{ndcg}. Model selection uses $\tfrac12(\operatorname{NDCG}@50+\operatorname{NDCG}@100)$, and regression performance is measured independently by
+\begin{equation}
+\operatorname{RMSE}=\sqrt{\frac{1}{N}\sum_{i=1}^{N}(\widehat V_i-V_i)^2},\qquad
+R^2=1-\frac{\sum_i(\widehat V_i-V_i)^2}{\sum_i(V_i-\overline V)^2}.
+\label{eq:reg-metrics}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Validation of the candidate models. Hits@50 counts compositions with true $V<1$.}
+\label{tab:models}
+\small\input{assets/styled/model_table}
+\end{table}
+
+Among these candidate models, the direct ensemble achieves RMSE \ValRMSE{}, $R^2=\ValRSquared$ and selection score \SelectionScore{} (Table~\ref{tab:models}). Although the property surrogate has the smallest RMSE in this comparison and retrieves more $V<1$ compositions by rank 100, the direct ensemble serves as the ranking baseline for the chemistry-model comparison.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_surrogate_comparison.pdf}
+\caption{Validation ranking score and RMSE. Diamonds mark the selected ensemble.}
+\label{fig:model_comparison}
+\end{figure}
+
+The paired scatter plots in Figure~\ref{fig:validation} show smaller errors overall than the additive baseline, but with substantial spread at low observed violations. To quantify variation across held-out groups, a grouped bootstrap resamples the 567 validation element pairs while keeping their seven X rows together. Across 200 resamples, the percentile intervals for the selected, fixed model are approximately $[4.380,5.213]$ for RMSE and $[0.780,0.827]$ for $R^2$. These intervals describe variation under resampling of the validation groups.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_validation_predictions.pdf}
+\caption{Validation predictions for held-out pairs. Both hexbin panels share the count scale. The diagonal is perfect agreement.}
+\label{fig:validation}
+\end{figure}
+
+\subsection{Finite-budget near-target retrieval}
+
+There are $K=27$ rows with $V<1$ among the $N=3,969$ validation compositions. For budget $b$, a uniformly random sample without replacement has count $H_b$ with
+\begin{equation}
+\Pr(H_b=h)=\frac{\binom{K}{h}\binom{N-K}{b-h}}{\binom{N}{b}},\qquad
+\mathbb E H_b=b\frac{K}{N}.
+\label{eq:random-hits}
+\end{equation}
+At $b=50$, the expected count is \RandomHits{}, versus \TopFiftyHits{} for the ensemble, giving a retrospective enrichment of \Enrichment{}. The random band at each budget in Figure~\ref{fig:budget} is bounded by the 2.5th and 97.5th percentiles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_budget_retrieval.pdf}
+\caption{Retrospective near-target retrieval and the uniform-random reference.}
+\label{fig:budget}
+\end{figure}
+
+For Problem 1, the training set alone is used for fitting and all 3,703 blind test compositions are scored. The optimization surrogate is a separate fit on the public labeled data. The chemistry descriptors and blended surrogate are specified below.
+
+\subsection{Grouped cross-fitting and lower-tail stress test}
+
+The property plug-in estimator evaluates the convex squared hinges of Eq.~\eqref{eq:violation} at point predictions. Even if these points were the exact conditional means, Jensen's inequality would give $h(\mathbb E[Y\mid\phi])\leq\mathbb E[h(Y)\mid\phi]$ for each hinge $h$. We therefore consider an alternative that estimates all five penalty expectations directly. For observed penalty $y_{nj}$ and log mean $f_j(\phi_n)$, its loss and predicted mean total are
+\begin{equation}
+\mathcal L_j=\sum_{n\in\mathcal T}\bigl[\exp(f_j(\phi_n))-y_{nj}f_j(\phi_n)\bigr],\qquad
+\widehat V_{\rm comp}(\phi)=\sum_{j=1}^{5}\exp(f_j(\phi)).
+\end{equation}
+A component that is identically zero in training is kept at zero. The Poisson loss serves as a mean loss for nonnegative continuous costs. Conditional means add regardless of dependence between the penalties, although that dependence matters for joint feasibility. This model tests whether fidelity to expected violation improves prioritization under a fixed screening budget.
+
+Four-fold cross-fitting on the training set holds out entire $(A,B)$ groups, so each of its 11,256 rows receives one prediction from a fit that excludes the pair. In a separate stress test, we remove every training-set row with $V<1$, refit each tested model and assess rankings on the unchanged validation set. Deleting the observed near-target tail in this way probes extrapolation toward a missing regime. The original ensemble, the property plug-in and the component model use the same partitions. Because pooling cross-fitted predictions evaluates a ranking across fold-specific fits, its NDCG is reported separately from the validation-set ranking.
+
+\begin{table}[htbp]
+\centering
+\caption{Generalization audit on public data. Hits count true $V<1$ among the first 50 candidates.}
+\label{tab:audit}
+\small\input{assets/styled/surrogate_audit_table}
+\end{table}
+
+\input{assets/surrogate_audit_text}

@@ -1,0 +1,60 @@
+\section{Problems 2 and 3: Equivalent Quadratic Binary Models}
+\label{sec:binary-models}
+\subsection{Finite surrogate costs and normalization}
+
+An arbitrary tree ensemble is not itself a quadratic polynomial in composition-selection bits. The candidate grid is finite, however, so evaluating the frozen surrogate yields a table $C_{kij}=\widehat V(A_i,B_j,X_k)$. Optimization over this table is exact with respect to the chosen surrogate, without replacing it by an unvalidated polynomial approximation. This finite-table representation makes the required surrogate evaluations and stored candidate costs explicit.
+
+For a given model, use an affine normalization
+\begin{equation}
+D_{kij}=\frac{C_{kij}-C_{\min}}{C_{\max}-C_{\min}},\qquad 0\leq D_{kij}\leq1,
+\label{eq:normalization}
+\end{equation}
+with denominator one for a constant table. A common origin and positive scale across X branches leave the minimizing legal composition unchanged. In a restricted blind pool, $L_{kij}=0$ identifies a prohibited state. Explicit pool penalties exclude these states from feasible solutions, while the finite table retains a well-defined surrogate cost for every candidate.
+
+\subsection{Problem 2: two independent site selections}
+
+With $X=\mathrm{NO_2}$ fixed, introduce binary vectors $a,b\in\{0,1\}^{52}$. The business constraints are $\sum_i a_i=\sum_jb_j=1$ and membership in the chosen candidate pool. An equivalent QUBO is
+\begin{equation}
+\begin{split}
+E_2={}&\sum_{ij}D_{ij}a_i b_j
++P\left[(\sum_i a_i-1)^2+(\sum_j b_j-1)^2\right]\\
+&+P\sum_{ij}(1-L_{ij})a_i b_j.
+\end{split}
+\label{eq:q2}
+\end{equation}
+Since $a_i^2=a_i$ and $b_j^2=b_j$, every term has degree at most two. The model uses 104 logical binary variables. Each legal composition selects exactly one A/B pair, and its zero-penalty energy is its normalized surrogate cost.
+
+Every global minimizer of the unrounded QUBO is legal when $P>1$. A legal state has energy at most one, whereas an illegal state pays a penalty of at least $P$ and has a nonnegative table-cost term. The penalty alone therefore exceeds the best legal energy. Section~\ref{sec:precision} examines how rounding affects that energy ordering.
+
+\subsection{Problem 3: one active anionic branch}
+
+The three permitted X groups are $\mathrm{O_3}$, $\mathrm{NO_2}$ and $\mathrm{FO_2}$. Writing $a_i b_j z_k$ directly would introduce cubic terms, so each branch instead has local binary selections $u_{ki},v_{kj}$ and an activation bit $z_k$. Impose
+\begin{equation}
+\sum_k z_k=1,\qquad \sum_i u_{ki}=z_k,\qquad \sum_j v_{kj}=z_k\quad\text{for each }k.
+\label{eq:activation}
+\end{equation}
+For nonnegative binary variables, these equalities leave an inactive branch with no selected cation and require the active branch to choose exactly one A and B. Its QUBO is
+\begin{equation}
+\begin{split}
+E_3={}&\sum_{kij}D_{kij}u_{ki}v_{kj}+P(\sum_kz_k-1)^2\\
+&+P\sum_k\left[(\sum_i u_{ki}-z_k)^2+(\sum_jv_{kj}-z_k)^2\right]\\
+&+P\sum_{kij}(1-L_{kij})u_{ki}v_{kj}.
+\end{split}
+\label{eq:q3}
+\end{equation}
+The variable count is $3(52+52+1)=315$. Every term is quadratic or linear, so no hidden cubic product is passed to the compiler. Legal compositions and zero-penalty states are in one-to-one correspondence, and the same nonnegative-cost argument proves sufficiency of $P>1$ before rounding.
+
+For a fixed surrogate and matching pool definitions, the Problem 3 feasible set contains the Problem 2 set, and its exact table minimum must therefore be no larger. We check this inclusion on the observed solutions. A failure would indicate either optimization error, inconsistent scaling or a change of surrogate between problems.
+
+\subsection{Compilation, decoding and independent checks}
+
+Kaiwu SDK compiles the symbolic QUBO and provides the QUBO-to-Ising conversion~\cite{kaiwu}. We retain the variable order, expression constants and conversion offsets. After binary-to-spin substitution and addition of the reference spin, the stored coupling convention is
+\begin{equation}
+E_Q(x)=-s^{\mathsf T}H_{\rm SDK}s+b_{\rm conv}+b_Q,
+\label{eq:sdk_sign}
+\end{equation}
+Confusing this convention with a positive coupling-energy sign reverses an energy diagnosis. Direct spin-vector checks agree with the original expression to numerical tolerance.
+
+We check all 2,704 or 8,112 material-selection states against compiled energies, including pool penalties where appropriate. A smaller two-branch, two-element instance additionally permits exhaustive verification of all 1,024 binary states, including illegal selections. The global minimum of that unrounded toy QUBO agrees with its independent legal-table minimum.
+
+Every candidate reported as an SDK solution is decoded from an actual returned spin pool. Before converting site variables back to bits, we normalize the reference spin. We then recompute selection equalities, branch activation, candidate membership and original surrogate cost. Independent table enumeration supplies the comparison minimum alongside the decoded SDK candidate.

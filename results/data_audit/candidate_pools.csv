@@ -1,0 +1,5 @@
+file,rows,known_train_validation_ids,hidden_holdout_ids,X
+07_castelli_q2_pool.csv,2704,2175,529,NO2
+08_castelli_q3_pool.csv,8112,6525,1587,"FO2,NO2,O3"
+11_castelli_q2_pool_blind.csv,529,0,529,NO2
+12_castelli_q3_pool_blind.csv,1587,0,1587,"FO2,NO2,O3"

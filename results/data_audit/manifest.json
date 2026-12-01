@@ -1,0 +1,38 @@
+{
+  "source_directory": "data",
+  "hash_checks": {
+    "02_castelli_train.csv": true,
+    "03_castelli_val.csv": true,
+    "04_castelli_test_holdout.csv": true,
+    "06_castelli_no_physics.csv": true,
+    "07_castelli_q2_pool.csv": true,
+    "08_castelli_q3_pool.csv": true,
+    "11_castelli_q2_pool_blind.csv": true,
+    "12_castelli_q3_pool_blind.csv": true,
+    "README_数据集说明.md": true
+  },
+  "unique_candidates": 18928,
+  "A_levels": 52,
+  "B_levels": 52,
+  "X_levels": [
+    "FNO",
+    "FO2",
+    "N2O",
+    "N3",
+    "NO2",
+    "O2S",
+    "O3"
+  ],
+  "official_pair_splits_disjoint": true,
+  "target_recomputation_max_abs_error": {
+    "train": 1.018944400499322e-05,
+    "validation": 1.0189444012098647e-05
+  },
+  "allowed_baseline_inputs": [
+    "A",
+    "B",
+    "X",
+    "a_eq_b"
+  ],
+  "status": "passed"
+}

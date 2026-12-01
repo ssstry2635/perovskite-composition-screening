@@ -1,0 +1,67 @@
+\section{Data, Definitions and Assumptions}
+\subsection{Official grouped split and available information}
+
+The supplied grid contains $52\times52\times7=18,928$ unique triples $(A,B,X)$~\cite{contest}. Both sites use the same 52-element taxonomy, and equal-site choices are retained. The official split assigns 1,608 element pairs to the training set (\path{02_castelli_train.csv}), 567 to the validation set (\path{03_castelli_val.csv}) and 529 to the blind test set (\path{04_castelli_test_holdout.csv}). Since each pair occurs with all seven anionic groups, these partitions contain 11,256, 3,969 and 3,703 rows, respectively, and no element pair crosses from one partition to another. Before fitting, we check the published file hashes, candidate uniqueness and target recomputation.
+
+Physical measurements are available only in the training and validation sets, whereas the blind test set supplies composition and identifiers. Lattice constants, volume, formation energy, band gap, band edges and supplied penalty columns are consequently unavailable as direct inputs at blind inference. Identifiers align the output rows but are excluded from the features. All fits retain the prescribed pair split and use composition-derived inputs at blind inference.
+
+Let $\mathcal A$ and $\mathcal B$ be the 52-element site sets and $\mathcal H$ the set of held-out element pairs. The four optimization domains are related by
+\begin{equation}
+\begin{aligned}
+\mathcal S_q^{\rm full}&=\mathcal A\times\mathcal B\times\mathcal X_q,&
+\mathcal X_2&=\{\mathrm{NO_2}\},\\
+\mathcal S_q^{\rm blind}&=\{(a,b,x)\in\mathcal S_q^{\rm full}:(a,b)\in\mathcal H\},&
+\mathcal X_3&=\{\mathrm{O_3},\mathrm{NO_2},\mathrm{FO_2}\}.
+\end{aligned}
+\label{eq:pools}
+\end{equation}
+The full pools contain 2,704 and 8,112 compositions, and the blind pools contain 529 and 1,587. Every composition in the latter pools has unavailable physical labels.
+
+\subsection{Violation measure and boundary conventions}
+
+Let $[t]_+=\max(0,t)$, and let $e$, $g$, $v$ and $c$ denote formation energy, band gap, VBM and CBM. Following the supplied penalty table, the target is
+\begin{equation}
+\begin{split}
+V={}&[(e-0.21)/0.5]_+^2+[(1.4-g)/0.5]_+^2\\
+&+[(g-3.1)/0.5]_+^2+[(5.73-v)/0.5]_+^2
++[(c-4.50)/0.5]_+^2.
+\end{split}
+\label{eq:violation}
+\end{equation}
+When recomputed on the 15,225 public labeled rows, this target differs from the supplied $V$ by at most approximately $1.019\times10^{-5}$, consistent with the documented rounding of physical values. A zero band gap is retained as a genuine value denoting metallicity.
+
+The problem text distinguishes 15 materials satisfying strict physical inequalities from 19 materials with zero hinge penalty. At a boundary point, $V=0$ is possible even when a strict inequality fails. Our optimization therefore uses the explicit continuous target in Eq.~\eqref{eq:violation}, while strict physical feasibility is reported separately. Because the hidden labels are unavailable, we cannot independently verify the identities or exact boundary contributions of these materials.
+
+Neither public labeled partition contains $V=0$, so ordinary binary classification of zero-violation materials would have no positive training examples. We instead use continuous regression, with explicitly designated near-target diagnostics such as $V<1$ that are not treated as verified zero-violation hits. Figure~\ref{fig:distribution} shows the limited support near the target boundary.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_target_distribution.pdf}
+\caption{Official target distributions and the sparse low-violation tail.}
+\label{fig:distribution}
+\end{figure}
+
+\subsection{Modeling assumptions}
+
+Our predictive assumption is that composition and fixed elemental descriptors contain useful structure across held-out element pairs. The official validation set tests this assumption. We derive the regression target from the published physical quantities and penalty definition, subject to their stated rounding. Each optimization comparison freezes its own surrogate so that solver and precision effects are separated from changes in fitted scores.
+
+\subsection{Notation}
+\begin{table}[htbp]
+\centering
+\caption{Principal symbols used in prediction, screening and optimization.}
+\label{tab:notation}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}} lp{.72\linewidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning}\\
+\midrule
+$(A_i,B_j,X_k)$ & Ordered site composition, indexed by $i,j,k$.\\
+$V,\widehat V,S$ & Physical violation, predicted violation and log score $\log(1+\widehat V)$.\\
+$\mathcal S_q,\mathcal D$ & Official domain for problem $q$ and the extra anion branches in Q3.\\
+$C_{kij},D_{kij},L_{kij}$ & Table cost, normalized cost and legal-pool indicator.\\
+$a_i,b_j$ & Binary cation choices in the Q2 site formulation.\\
+$u_{ki},v_{kj},z_k$ & Binary cation and branch choices in the Q3 site formulation.\\
+$P,H_{\rm SDK},J$ & Penalty weight, SDK Ising matrix and its scaled integer form.\\
+$L(x),U$ & Candidate log-score lower bound and feasible log-score upper bound.\\
+\bottomrule
+\end{tabular*}
+\end{table}

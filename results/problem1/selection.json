@@ -1,0 +1,30 @@
+{
+  "selected_model": "blend",
+  "metrics": {
+    "model": "blend",
+    "rmse": 4.823776608931837,
+    "mae": 2.7579481881427665,
+    "r2": 0.8071441440252728,
+    "log_rmse": 0.25786731457346,
+    "spearman": 0.9287889304268206,
+    "ndcg20": 0.6152989968366787,
+    "top20_mean_true_V": 6.3567251,
+    "top20_hits_V_lt_1": 10,
+    "top20_hits_V_lt_2": 12,
+    "ndcg50": 0.5557308482995016,
+    "top50_mean_true_V": 7.987247160000001,
+    "top50_hits_V_lt_1": 15,
+    "top50_hits_V_lt_2": 19,
+    "ndcg100": 0.6019813640111504,
+    "top100_mean_true_V": 10.170909150000002,
+    "top100_hits_V_lt_1": 19,
+    "top100_hits_V_lt_2": 24,
+    "AP_V_lt_1": 0.422118278501066,
+    "AP_V_lt_2": 0.42394376793270255,
+    "selection_score": 0.578856106155326,
+    "fit_predict_seconds": 19.652225000001636
+  },
+  "training_file": "02_castelli_train.csv",
+  "selection_file": "03_castelli_val.csv",
+  "prediction_file": "04_castelli_test_holdout.csv"
+}

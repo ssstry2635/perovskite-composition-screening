@@ -1,0 +1,16 @@
+{
+  "seed": 20261128,
+  "threads": 4,
+  "candidate_models": [
+    "ridge_log",
+    "extra_log",
+    "extra_smooth",
+    "hgb_log",
+    "hgb_weighted",
+    "physics_hgb"
+  ],
+  "selection_rule": "maximum mean NDCG@50 and NDCG@100, relevance exp(-V/2)",
+  "training_file": "02_castelli_train.csv",
+  "selection_file": "03_castelli_val.csv",
+  "prediction_file": "04_castelli_test_holdout.csv"
+}

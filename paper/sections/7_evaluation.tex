@@ -1,0 +1,11 @@
+\section{Results and Discussion}
+
+Let $x^*$ minimize the true violation on the allowed pool and let $\tilde x$ have a surrogate gap of at most $\delta$. If $\sup_x|\widehat V(x)-V(x)|\leq\varepsilon$ on that pool, then
+\begin{equation}
+V(\tilde x)-V(x^*)\leq\delta+2\varepsilon.
+\end{equation}
+The bound follows by applying the uniform error estimate at the two endpoints and then using the surrogate gap $\delta$. The experiments establish $\delta=0$ for these frozen finite tables. Both full-pool winners have formation energies above $0.21$ eV: $0.30$ for $\mathrm{LaSiO_2N}$ and $0.22$ for $\mathrm{SrInO_2F}$. Their measured violations are positive despite their low surrogate ranks.
+
+The grouped results support the chemistry surrogate for near-target prioritization. The benchmark has 27 public validation examples with $V<1$ but no public examples with $V=0$; independent physical follow-up therefore remains necessary to evaluate the yield on true zero-violation targets. The nominal valence assumptions serve as descriptors for prediction rather than evidence of a compound's oxidation states or stability.
+
+The ordinal encoding preserves local optima under integer conversion, and staged scoring reduces tree traversals while retaining the global minimum of the frozen surrogate. The improved validation ranking, reduced traversal counts and independently verified material choices provide three mutually reinforcing results for the proposed pipeline.

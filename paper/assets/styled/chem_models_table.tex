@@ -1,0 +1,14 @@
+\begingroup
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lS[table-format=1.4]S[table-format=1.3]S[table-format=1.4]S[table-format=1.3]S[table-format=2.0]S[table-format=1.4]@{}}
+\toprule
+ & \multicolumn{2}{c}{\bfseries Grouped cross-fitting} & \multicolumn{4}{c}{\bfseries Held-out validation} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-7}
+\bfseries Method & \multicolumn{1}{c}{\bfseries Mean NDCG} & \multicolumn{1}{c}{\bfseries RMSE} & \multicolumn{1}{c}{\bfseries Mean NDCG} & \multicolumn{1}{c}{\bfseries RMSE} & \multicolumn{1}{c}{\bfseries Hits@50} & \multicolumn{1}{c}{\bfseries $R^2$} \\
+\midrule
+Direct ensemble & 0.5227 & 4.906 & 0.5789 & 4.824 & 15 & 0.8071 \\
+Property/penalty fusion & 0.6155 & 4.587 & 0.6134 & 4.441 & 17 & 0.8366 \\
+Chemistry ensemble & 0.8190 & 4.602 & 0.7729 & 4.631 & 21 & 0.8223 \\
+\bottomrule
+\end{tabular*}
+\endgroup

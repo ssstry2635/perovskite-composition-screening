@@ -1,0 +1,44 @@
+# Python environments and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.runtime/
+*.lic
+license.json
+license.yaml
+license.yml
+
+# Rebuildable model objects
+*.joblib
+*.pkl
+
+# Generated verification reports
+reports/
+output/
+tmp/
+
+# Word-processing and operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.out
+paper/*.toc
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/reading_copy.pdf
+paper/control_sheet.pdf
+paper/compile_*.txt

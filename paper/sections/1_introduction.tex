@@ -1,0 +1,17 @@
+\section{Introduction and Problem Analysis}
+
+Composition screening is used to decide which materials merit an expensive physical evaluation. Perovskites offer a particularly clear test: independently choosing two cations and one anionic group produces a finite combinatorial grid. Earlier computational screening has investigated related cubic perovskites for photoelectrochemical applications~\cite{castelli}. For this contest, the engineering windows for formation energy, band gap, valence-band maximum and conduction-band minimum define a rare target inside a grid of 18,928 compositions.
+
+\subsection{Problem restatement}
+In Problem 1, one violation score must be predicted for every unseen composition after fitting candidate models on the training set and evaluating them on the validation set. Problem 2 fixes the anionic group at $\mathrm{NO_2}$ and minimizes the refitted surrogate over the permitted A-site and B-site choices. Problem 3 adds a choice among $\mathrm{O_3}$, $\mathrm{NO_2}$ and $\mathrm{FO_2}$. Both optimization tasks must respect the official pools, admit a quadratic binary encoding and be solved with Kaiwu under the coefficient restriction.
+
+A mathematically exact QUBO encoding does not protect against distortion introduced by coefficient rounding. We therefore apply three distinct checks: grouped validation of the composition surrogate, equivalence between legal binary choices and material costs, and re-evaluation of actual solver output under the original constraints and unrounded objective.
+
+A branchwise upper bound links composition scoring to discrete search. Two fully scored candidates set that bound, after which partial tree evaluations remove candidates whose lower bound exceeds it. Ranks among the remaining candidates enter a joint QUBO with exact eight-bit coefficients, which is solved with Kaiwu. Figure~\ref{fig:roadmap} summarizes the sequence.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig_roadmap.pdf}
+\caption{Certified scoring, joint optimization and independent verification.}
+\label{fig:roadmap}
+\end{figure}

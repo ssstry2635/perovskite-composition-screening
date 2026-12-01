@@ -1,0 +1,75 @@
+{
+  "weights": [
+    0.35,
+    0.15,
+    0.5
+  ],
+  "validation_before": {
+    "rmse": 4.823776608931837,
+    "mae": 2.7579481881427665,
+    "r2": 0.8071441440252728,
+    "log_rmse": 0.25786731457346,
+    "spearman": 0.9287889304268206,
+    "ndcg20": 0.6152989968366787,
+    "top20_mean_true_V": 6.3567251,
+    "top20_hits_V_lt_1": 10,
+    "top20_hits_V_lt_2": 12,
+    "ndcg50": 0.5557308482995016,
+    "top50_mean_true_V": 7.987247160000001,
+    "top50_hits_V_lt_1": 15,
+    "top50_hits_V_lt_2": 19,
+    "ndcg100": 0.6019813640111504,
+    "top100_mean_true_V": 10.170909150000002,
+    "top100_hits_V_lt_1": 19,
+    "top100_hits_V_lt_2": 24,
+    "AP_V_lt_1": 0.422118278501066,
+    "AP_V_lt_2": 0.42394376793270255,
+    "selection_score": 0.578856106155326
+  },
+  "validation_after": {
+    "rmse": 4.440565084285776,
+    "mae": 2.4692909604124105,
+    "r2": 0.8365688127563474,
+    "log_rmse": 0.24561407568990565,
+    "spearman": 0.9407055127011843,
+    "ndcg20": 0.5821020062148189,
+    "top20_mean_true_V": 6.021442649999999,
+    "top20_hits_V_lt_1": 10,
+    "top20_hits_V_lt_2": 10,
+    "ndcg50": 0.5851688650084325,
+    "top50_mean_true_V": 9.06489606,
+    "top50_hits_V_lt_1": 17,
+    "top50_hits_V_lt_2": 20,
+    "ndcg100": 0.6416020139337469,
+    "top100_mean_true_V": 9.638452130000001,
+    "top100_hits_V_lt_1": 20,
+    "top100_hits_V_lt_2": 26,
+    "AP_V_lt_1": 0.451317290129018,
+    "AP_V_lt_2": 0.41860997490791424,
+    "selection_score": 0.6133854394710897
+  },
+  "validation_pair_bootstrap": {
+    "rmse_reduction": [
+      0.2779277760128223,
+      0.37807965886077,
+      0.4880995685321192
+    ],
+    "ndcg_gain": [
+      -0.054101519670382674,
+      0.040604097790353066,
+      0.09276853790800497
+    ],
+    "hits_gain": [
+      -1.0,
+      2.0,
+      6.0
+    ]
+  },
+  "train_row_counts": [
+    11256,
+    15225
+  ],
+  "method": "weights selected by grouped cross-validation on 02_castelli_train.csv",
+  "train_id_sha256": "80662fcbac4e97dcd8ec6e9109d33f9cf1de5d633dc8a04ad4ca6832a3f8a482",
+  "prediction_rows": 3703
+}

@@ -1,0 +1,9 @@
+\section{Computational Environment and Reproduction}
+
+The environment uses Python 3.12.14, Kaiwu Enterprise SDK 1.4.4, kaiwu-community 1.0.8, scikit-learn 1.7.2, ASE 3.26.0, NumPy, SciPy, pandas and Matplotlib, and the paper is compiled with XeLaTeX. Elemental descriptors use a fixed-version reference dataset.
+
+Reproduction begins by verifying the supplied data files. The direct ensembles are then fitted and used to generate grouped held-out predictions, after which the chemistry experiment selects its weight and scores the blind test set. The fit on the public labeled data constructs the chemistry certificates, matrices and raw SDK returns. All returned compositions are compared with the independent full-pool references. The package also retains the four compiled direct-ensemble matrices and their target tables for the coefficient-rounding study; \path{code/precision_checks.py} reconstructs their energies from those recorded numerical inputs. Python figures are exported in PDF, SVG and 300-dpi PNG.
+
+The following listings contain the Python source for prediction, candidate optimization and figure generation.
+
+\input{assets/source_listings}

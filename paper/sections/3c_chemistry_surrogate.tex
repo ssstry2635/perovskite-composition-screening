@@ -1,0 +1,41 @@
+\subsection{Chemistry descriptors and the blended surrogate}
+
+The base composition features encode site identities and sizes but do not directly describe charge compensation. For the declared anion counts, we assume the nominal charges $\mathrm{O}^{2-}$, $\mathrm{N}^{3-}$, $\mathrm{F}^{-}$ and $\mathrm{S}^{2-}$. Let $\mathcal Z_{A},\mathcal Z_B$ be candidate positive oxidation states from fixed-version elemental records~\cite{pymatgen_elements}. We compute
+\begin{equation}
+\begin{aligned}
+q_X&=2n_{\mathrm O}+3n_{\mathrm N}+n_{\mathrm F}+2n_{\mathrm S},\\
+\rho&=\min_{(z_A,z_B)\in\mathcal Z_A\times\mathcal Z_B}|z_A+z_B-q_X|,\qquad
+n_0=\sum_{z_A,z_B}\mathbf 1[z_A+z_B=q_X].
+\end{aligned}
+\label{eq:chem_charge}
+\end{equation}
+The enumeration is run twice, once with common oxidation states and once with their union with positive ICSD states. From these enumerations we obtain minimum mismatch, counts and proportions of charge-balanced assignments, mean B valence at minimum mismatch, and a $d^0/d^{10}$ heuristic based on d-block group minus B valence. Additional features include the first three ionization energies, Pauling electronegativities and their site contrasts. Two size ratios use composition-weighted anion covalent radius $\bar r_X$:
+\begin{equation}
+t_{\rm cov}=\frac{r_A+\bar r_X}{\sqrt{2}(r_B+\bar r_X)},\qquad \mu_{\rm cov} = r_B/\bar r_X.
+\end{equation}
+Both ratios are covalent-radius descriptors, and neither they nor the nominal charge assumptions are imposed as hard screening constraints. All 27 new descriptors are computed from elemental identities and $X$ stoichiometry.
+
+Two ensembles retain the original ExtraTrees and weighted-boosting specifications, one using the original features and the other using the augmented features. For score $S=\log(1+\widehat V)$, their combined predictor is
+\begin{equation}
+S_{\rm new}(x)=(1-w)S_{\rm direct}(x)+wS_{\rm chemistry}(x),\qquad
+\widehat V_{\rm new}(x)=\exp(S_{\rm new}(x))-1.
+\label{eq:chem_score}
+\end{equation}
+Among $w\in\{0.35,0.65,1\}$, we choose the highest mean fold NDCG subject to a 2\% RMSE guard on the training set, then check the selected $w=0.65$ on the validation set. Promotion requires both mean ranking gains to be at least 0.005, no loss of validation hits@50, and no more than 2\% validation RMSE degradation. As a comparison, a separate log-scale mixture of direct, property plug-in and expected-penalty heads selects the weights $(0.35,0.15,0.50)$ on the same group folds. The chemistry model ranks higher in both comparisons, while the property/penalty mixture has the smallest validation RMSE.
+
+\begin{table}[htbp]
+\centering
+\caption{Validation of the blended surrogate against the direct and penalty-based models.}
+\label{tab:chem_models}
+\small\input{assets/styled/chem_models_table}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\textwidth]{../figures/fig_chemistry_validation.pdf}
+\caption{Near-target yield and element-pair fold ranking scores.}
+\label{fig:chem_validation}
+\end{figure}
+
+\input{assets/chem_bootstrap_text}
+We score all 3,703 rows of the blind test set using the model fitted on the training set. For the optimization questions, both ensembles are refitted on the public labeled data with $w$ fixed.

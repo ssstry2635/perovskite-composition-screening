@@ -1,0 +1,79 @@
+[
+  {
+    "file": "data_utils.py",
+    "source_sha256": "b5ef3c7058a2735bb55fb97d53dcf1b4fbe5c3312a9992f14e231c24260785f6",
+    "listing": "../code/data_utils.py",
+    "lines": 72,
+    "display_sha256": "b5ef3c7058a2735bb55fb97d53dcf1b4fbe5c3312a9992f14e231c24260785f6"
+  },
+  {
+    "file": "prepare_data.py",
+    "source_sha256": "93c91535f576f6274c037f199ef738f9489efe37a618fcf994f83c599a651903",
+    "listing": "../code/prepare_data.py",
+    "lines": 89,
+    "display_sha256": "93c91535f576f6274c037f199ef738f9489efe37a618fcf994f83c599a651903"
+  },
+  {
+    "file": "train_surrogate.py",
+    "source_sha256": "8be28313cd6bb718ed486fa093badceece29fceaffbc4345260e6ce07792332e",
+    "listing": "../code/train_surrogate.py",
+    "lines": 174,
+    "display_sha256": "8be28313cd6bb718ed486fa093badceece29fceaffbc4345260e6ce07792332e"
+  },
+  {
+    "file": "evaluate_surrogate.py",
+    "source_sha256": "e1864b88a0f6a42b6c2445bbcfa60f567f6f1b50f4fbc66208d495670af52717",
+    "listing": "../code/evaluate_surrogate.py",
+    "lines": 148,
+    "display_sha256": "e1864b88a0f6a42b6c2445bbcfa60f567f6f1b50f4fbc66208d495670af52717"
+  },
+  {
+    "file": "compare_ensemble.py",
+    "source_sha256": "f08d386b68ac0d0f91131fd1932d65035964f63ceff7ef0c014bc27876d9c14c",
+    "listing": "../code/compare_ensemble.py",
+    "lines": 103,
+    "display_sha256": "f08d386b68ac0d0f91131fd1932d65035964f63ceff7ef0c014bc27876d9c14c"
+  },
+  {
+    "file": "fit_chemistry_surrogate.py",
+    "source_sha256": "6431fe1f782f3c7f619c1dc9b0bddd71012e8bdd45674bde07deba305aa35ea2",
+    "listing": "../code/fit_chemistry_surrogate.py",
+    "lines": 136,
+    "display_sha256": "6431fe1f782f3c7f619c1dc9b0bddd71012e8bdd45674bde07deba305aa35ea2"
+  },
+  {
+    "file": "optimization_utils.py",
+    "source_sha256": "49333b93c347d0b412990c154991ec94b320863ed1121bf396971ed52498569b",
+    "listing": "../code/optimization_utils.py",
+    "lines": 154,
+    "display_sha256": "49333b93c347d0b412990c154991ec94b320863ed1121bf396971ed52498569b"
+  },
+  {
+    "file": "precision_checks.py",
+    "source_sha256": "4d978c0e271d15a8fa5cf0610dae1940fe700c12ee63922b07486dc6b31b5c32",
+    "listing": "../code/precision_checks.py",
+    "lines": 130,
+    "display_sha256": "4d978c0e271d15a8fa5cf0610dae1940fe700c12ee63922b07486dc6b31b5c32"
+  },
+  {
+    "file": "optimize_joint.py",
+    "source_sha256": "d5b697c36b44766daabe8c535c17f3bd4cc2ad16fc9a75beb6314029aa5ce24b",
+    "listing": "../code/optimize_joint.py",
+    "lines": 302,
+    "display_sha256": "d5b697c36b44766daabe8c535c17f3bd4cc2ad16fc9a75beb6314029aa5ce24b"
+  },
+  {
+    "file": "analyze_results.py",
+    "source_sha256": "156126d00a2121d2c4d2f8366736b501e439f15f4ef43a7e5a28103b173cb34b",
+    "listing": "../code/analyze_results.py",
+    "lines": 272,
+    "display_sha256": "156126d00a2121d2c4d2f8366736b501e439f15f4ef43a7e5a28103b173cb34b"
+  },
+  {
+    "file": "plot_results.py",
+    "source_sha256": "d50b2abd7ad1f960eb0fabff7688b9c8f9c1899e72580c7df051cf8d1bc8e377",
+    "listing": "../code/plot_results.py",
+    "lines": 210,
+    "display_sha256": "d50b2abd7ad1f960eb0fabff7688b9c8f9c1899e72580c7df051cf8d1bc8e377"
+  }
+]

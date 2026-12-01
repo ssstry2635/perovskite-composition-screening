@@ -1,0 +1,19 @@
+{
+  "rmse": {
+    "lower_2.5pct": 4.3798054060524585,
+    "upper_97.5pct": 5.212704588500296
+  },
+  "r2": {
+    "lower_2.5pct": 0.7796151045862275,
+    "upper_97.5pct": 0.8272506830914824
+  },
+  "ndcg100": {
+    "lower_2.5pct": 0.4970119370122644,
+    "upper_97.5pct": 0.6974567627814011
+  },
+  "top50_hits_V_lt_1": {
+    "lower_2.5pct": 9.0,
+    "upper_97.5pct": 21.025000000000006
+  },
+  "scope": "Descriptive grouped bootstrap on official selection-validation set, conditional on fitted selected model; not an unbiased hidden-test guarantee."
+}
